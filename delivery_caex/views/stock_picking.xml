@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_caex" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.caex</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='carrier_id']" position="after">
+                <field name="carrier_delivery_type" invisible="1"/>
+                <field name="caex_tipo_entrega" invisible="delivery_type != 'caex'"/>
+                <field name="caex_departamento_destino_id"
+                       invisible="delivery_type != 'caex'"
+                       readonly="carrier_tracking_ref not in [False, '']"
+                       options="{'no_create': True, 'no_open': True}"
+                />
+                <field name="caex_municipio_destino_id"
+                       invisible="delivery_type != 'caex'"
+                       readonly="carrier_tracking_ref not in [False, '']"
+                       domain="[('departamento_id', '=', caex_departamento_destino_id)]"
+                       options="{'no_create': True, 'no_open': True}"
+                />
+                <field name="caex_poblado_destino_id"
+                       invisible="delivery_type != 'caex'"
+                       readonly="carrier_tracking_ref not in [False, '']"
+                       options="{'no_create': True, 'no_open': True}"
+                       domain="[('municipio_id', '=', caex_municipio_destino_id)]"
+                />
+                <field name = "caex_insurance_value" invisible="delivery_type != 'caex'"/>
+                <field name="caex_label_url" invisible="1"/>
+                <field name="caex_tracking_url" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_picking_list_inherit_caex" model="ir.ui.view">
+        <field name="name">stock.picking.list.inherit.caex</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='carrier_tracking_ref']" position="after">
+                <field name="caex_tracking_status" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

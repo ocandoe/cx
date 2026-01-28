@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_delivery_caex_departamentos,delivery.caex.departamentos,model_delivery_caex_departamentos,stock.group_stock_manager,1,1,1,1
+access_delivery_caex_municipios,delivery.caex.municipios,model_delivery_caex_municipios,stock.group_stock_manager,1,1,1,1
+access_delivery_caex_poblados,delivery.caex.poblados,model_delivery_caex_poblados,stock.group_stock_manager,1,1,1,1
+access_delivery_caex_tipos_piezas,delivery.caex.tipos_piezas,model_delivery_caex_tipos_piezas,stock.group_stock_manager,1,1,1,1

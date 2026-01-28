@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_delivery_carrier_form_inherit_delivery_caex" model="ir.ui.view">
+        <field name="name">delivery.carrier.form.inherit.delivery.caex</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[contains(@class, 'oe_button_box')]" position="inside">
+                <button name="caex_sync_data"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-refresh"
+                        invisible="delivery_type != 'caex'">
+                    <span class="o_stat_text">Actualizar Datos<br/>Cargo Express</span>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='destination']" position="before">
+                <page string="CAEX Configuration" name="caex_configuration" invisible="delivery_type != 'caex'">
+                    <group>
+                        <group string="Credenciales de API">                         
+                            <field name="caex_test_wsdl_url" 
+                                   required="delivery_type == 'caex' and not prod_environment"
+                                   invisible="prod_environment"/>
+                            
+                            <field name="caex_prod_wsdl_url" 
+                                   required="delivery_type == 'caex' and prod_environment"
+                                   invisible="not prod_environment"/>
+                            <field name="caex_codigo_credito"/>
+                            <field name="caex_login" required="delivery_type == 'caex'"/>
+                            <field name="caex_password" password="True" required="delivery_type == 'caex'"/>
+                        </group>
+                        <group string="Acciones">
+                        </group>
+                    </group>
+                    <group string="Configuración de Envío (Guía)">
+                        <group>
+                            <field name="caex_poblado_origen_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="caex_tipo_servicio" required="delivery_type == 'caex'"/>
+                        </group>
+                        <group>
+                            <field name="caex_formato_impresion" required="delivery_type == 'caex'"/>
+                            <field name="caex_tipo_pieza_default" required="delivery_type == 'caex'"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
